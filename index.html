@@ -21,7 +21,7 @@
        --k1:#E07A5F;--k2:#E2B04A;--k3:#5FB8B0;--k4:#7A9BE8;--k5:#9BC46C;--k6:#B59AE0;}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:var(--line-2);text-underline-offset:3px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
@@ -76,7 +76,8 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip.on b{color:var(--paper)}
 select.sel{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;margin-left:auto}
-.count{font-size:13px;color:var(--muted);margin-left:8px}
+.count{font-size:13px;color:var(--muted);margin-left:8px;padding:3px 10px;border-radius:999px;transition:background .5s,color .5s}
+.count.hl{background:color-mix(in srgb,var(--k4) 16%,transparent);color:var(--ink);font-weight:600}
 #chips{display:contents}
 select.sel{max-width:100%}
 .row summary{grid-template-columns:minmax(0,1fr) auto}
@@ -560,7 +561,7 @@ function apply(){
 document.querySelectorAll('.chip,.card').forEach(c=>c.addEventListener('click',()=>{$('#q').value='';state.q='';location.hash=c.dataset.k==='all'?'#registry':'#k'+c.dataset.k.slice(1);if(c.classList.contains('card'))$('#registry').scrollIntoView();}));
 $('#sector').addEventListener('change',e=>{$('#q').value='';state.q='';location.hash=e.target.value==='all'?'#registry':'#s='+e.target.value});
 $('#q').addEventListener('input',onSearch);$('#q').addEventListener('keyup',onSearch);$('#q').addEventListener('search',onSearch);$('#q').addEventListener('change',onSearch);
-function onSearch(e){state.q=e.target.value.trim();if(state.q){state.k='all';state.s='all';$('#sector').value='all';if(/^#(k[1-6]|s=\d+)$/i.test(location.hash))history.replaceState(null,'','#registry')}render()}
+function onSearch(e){state.q=e.target.value.trim();if(state.q){state.k='all';state.s='all';$('#sector').value='all';if(/^#(k[1-6]|s=\d+)$/i.test(location.hash))history.replaceState(null,'','#registry')}render();if(state.q){const c=$('#count');const r=c.getBoundingClientRect();if(r.top<130||r.top>innerHeight*0.6)c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('hl');clearTimeout(onSearch._t);onSearch._t=setTimeout(()=>c.classList.remove('hl'),1600)}}
 addEventListener('hashchange',apply);
 function findByName(n){const k=n.toLowerCase().replace(/\s*\(.*?\)/g,'').trim();return P.find(x=>x.name===n)||P.find(x=>x.name.toLowerCase().replace(/\s*\(.*?\)/g,'').trim()===k)||P.find(x=>x.name.toLowerCase().includes(k))||P.find(x=>k.includes(x.name.toLowerCase().split(' (')[0])&&x.name.length>4)}
 function goto(id){if(!id)return;state.k='all';state.s='all';state.q='';$('#q').value='';$('#sector').value='all';if(/^#(k[1-6]|s=\d+)$/i.test(location.hash))history.replaceState(null,'','#registry');render();const el=document.getElementById(id);if(!el)return;el.open=true;el.classList.add('flash');el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>el.classList.remove('flash'),1800)}
